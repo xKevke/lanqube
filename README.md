@@ -55,35 +55,6 @@ cd windows && go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64
 Windows braucht die WebView2-Laufzeit. Sie ist in Windows 11 und aktuellem Windows 10
 enthalten; fehlt sie, bietet Lanqube beim Start den Download von Microsoft an.
 
-## Signieren
-
-Für eine Weitergabe ohne Warnungen müssen beide Programme signiert werden.
-
-**macOS** – Apple Developer Program (99 $/Jahr), Zertifikat „Developer ID Application“:
-
-```bash
-xcrun notarytool store-credentials lanqube --apple-id <Apple-ID> --team-id <TEAMID>
-SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" NOTARY_PROFILE=lanqube ./scripts/build_app.sh
-```
-
-Das Skript signiert, lässt die DMG von Apple notarisieren und heftet das Ticket an.
-
-**Windows** – Code-Signing-Zertifikat (z. B. Azure Trusted Signing oder ein OV/EV-Zertifikat):
-
-```bash
-signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /a Lanqube.exe
-```
-
-Danach meldet SmartScreen den Herausgeber „weSolve-IT“. Bei einem neuen Zertifikat kann
-SmartScreen anfangs trotzdem warnen, bis genug Downloads vorliegen (EV-Zertifikate und
-Trusted Signing sind sofort vertrauenswürdig). Fehlalarme einzelner Virenscanner lassen sich
-beim Hersteller melden, bei Microsoft unter
-<https://www.microsoft.com/wdsi/filesubmission>.
-
-Die exe ist so gebaut, dass sie Scannern wenig Anlass gibt: kein Packer, keine eingebettete
-oder nachgeladene DLL, keine Administratorrechte, kein Autostart, kein lauschender Port,
-keine Internetverbindung außer dem Link zur Website, vollständige Versionsinformationen.
-
 ## KI-Anbindung (MCP)
 
 Beide Programme sind zugleich ein MCP-Server (stdio). Werkzeuge: `list_networks`,
