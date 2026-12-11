@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+dist/
+*.xcodeproj
+xcuserdata/
+DerivedData/
+windows/*.exe
+windows/build/

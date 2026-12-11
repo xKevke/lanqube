@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Nothing is loaded from the network; scripts and styles only from the program itself. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanqube</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="toolbar">
+    <div class="brand"><span class="logo" id="logo"></span><div><b>Lanqube</b><small id="subtitle"></small></div></div>
+    <div class="range" id="rangeBox">
+      <span class="ic" data-icon="net"></span>
+      <input id="range" type="text" spellcheck="false" autocomplete="off" placeholder="z. B. 192.168.1.1 - 192.168.1.254" aria-label="IP-Bereich">
+      <button class="ghost" id="rangeMenu" title="Lokales Netzwerk wählen" aria-label="Lokales Netzwerk wählen"><span class="ic" data-icon="chevron"></span></button>
+    </div>
+    <button class="primary" id="btnScan" title="Scan starten (F5)"><span class="ic" data-icon="play"></span><span>Scannen</span></button>
+    <button id="btnPause" hidden><span class="ic" data-icon="pause"></span><span>Pause</span></button>
+    <button id="btnStop" hidden title="Scan abbrechen (Esc)"><span class="ic" data-icon="stop"></span><span>Stopp</span></button>
+    <button id="btnExport" title="Exportieren / Importieren"><span class="ic" data-icon="export"></span><span class="ic small" data-icon="chevron"></span></button>
+    <div class="search"><span class="ic" data-icon="search"></span><input id="search" type="search" placeholder="Name, IP, Hersteller, Port …" aria-label="Suchen"></div>
+    <button id="btnInspector" title="Details ein-/ausblenden" aria-label="Details ein-/ausblenden"><span class="ic" data-icon="panel"></span></button>
+    <button id="btnSettings" title="Einstellungen" aria-label="Einstellungen"><span class="ic" data-icon="gear"></span></button>
+  </header>
+
+  <aside class="sidebar">
+    <nav id="nav"></nav>
+    <button class="sponsor" id="sponsor" title="wesolve-it.de im Browser öffnen" aria-label="Anzeige: weSolve-IT, IT-Service. Öffnet wesolve-it.de">
+      <span class="sponsor-ic"><span class="ic" data-icon="wrench"></span></span>
+      <span class="sponsor-text"><b>IT, die einfach läuft.</b><span>IT-Service von weSolve-IT</span><em>wesolve-it.de</em></span>
+      <span class="ic small" data-icon="external"></span>
+    </button>
+  </aside>
+
+  <main>
+    <section id="summary"></section>
+    <div id="tableWrap">
+      <table id="table"><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+      <div id="empty" hidden></div>
+    </div>
+    <footer class="status" id="status"></footer>
+  </main>
+
+  <aside class="inspector" id="inspector"></aside>
+</div>
+
+<div id="menu" class="menu" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<dialog id="dlg"></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
